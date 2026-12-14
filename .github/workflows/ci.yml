@@ -56,7 +56,7 @@ jobs:
       - name: Record previous tag
         id: prev-tag
         run: echo "tag=$(git describe --tags --abbrev=0 2>/dev/null || echo '')" >> "$GITHUB_OUTPUT"
-      - uses: FerrLabs/FerrFlow@971f40f57c74991c4b7c281ae0551ca099603423 # v7
+      - uses: FerrLabs/FerrFlow@0ba691ebaf4b0639dc29490cc27d051fe1a3fe91 # v7
         with:
           bot: true
           dry_run: ${{ inputs.dry_run }}
