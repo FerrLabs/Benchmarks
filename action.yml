@@ -241,7 +241,7 @@ runs:
     - name: Add binary to PATH
       if: (inputs.type == 'full' || inputs.type == 'all') && inputs.merge-partials == ''
       shell: bash
-      run: echo "$PWD/target/release" >> $GITHUB_PATH
+      run: echo "$PWD/target/release" >> "$GITHUB_PATH" # zizmor: ignore[github-env] constant runner-built path, no untrusted input
 
     - name: Generate benchmark fixtures
       if: (inputs.type == 'full' || inputs.type == 'all') && inputs.merge-partials == '' && inputs.fixtures-dir == ''
@@ -362,6 +362,8 @@ runs:
     - name: Post full benchmark results as PR comment
       if: (inputs.type == 'full' || inputs.type == 'all') && inputs.shard != 'true' && github.event_name == 'pull_request' && inputs.comment-on-pr == 'true'
       uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+      env:
+        BASELINE: ${{ steps.compare.outputs.baseline }}
       with:
         github-token: ${{ inputs.ferrflow-token }}
         script: |
@@ -369,7 +371,7 @@ runs:
           const summary = fs.readFileSync('benchmarks/results/summary.md', 'utf8').trim();
           if (!summary) return;
 
-          const baselineMissing = '${{ steps.compare.outputs.baseline }}' === 'missing';
+          const baselineMissing = process.env.BASELINE === 'missing';
           const marker = '<!-- ferrflow-full-bench -->';
           let body = `${marker}\n## Full Benchmark Results (hyperfine)\n\n${summary}`;
           if (baselineMissing) {
