@@ -241,7 +241,7 @@ runs:
     - name: Add binary to PATH
       if: (inputs.type == 'full' || inputs.type == 'all') && inputs.merge-partials == ''
       shell: bash
-      run: echo "$PWD/target/release" >> "$GITHUB_PATH"
+      run: echo "$PWD/target/release" >> "$GITHUB_PATH" # zizmor: ignore[github-env] constant runner-built path, no untrusted input
 
     - name: Generate benchmark fixtures
       if: (inputs.type == 'full' || inputs.type == 'all') && inputs.merge-partials == '' && inputs.fixtures-dir == ''
