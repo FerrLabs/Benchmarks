@@ -116,8 +116,11 @@ prepare_ferrflow_fixture() {
   done
 
   if [[ ${#pkgs[@]} -gt 0 ]]; then
-    local joined
-    joined=$(IFS=,; echo "${pkgs[*]}")
+    local joined="" sep="" entry
+    for entry in "${pkgs[@]}"; do
+      joined+="$sep$entry"
+      sep=","
+    done
     echo "{\"package\":[$joined]}" > "$config_file"
   fi
 }
